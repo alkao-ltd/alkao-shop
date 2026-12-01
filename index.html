@@ -78,7 +78,17 @@
     .actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
     .vide { color: #777; }
     .bloc-vente { background: #eef7f0; border-radius: 10px; padding: 12px; margin-top: 8px; }
-    .bloc-vente h3 { margin-top: 0; }
+    .bloc-vente h3 { margin-top: 0; }.bloc-vente { display: flex; flex-direction: column; }
+.bloc-vente h3 { order: 0; }
+.bloc-vente .case { order: 1; }
+#bloc-credit { order: 2; }
+#vente-produit { order: 3; }
+.bloc-vente .champ-vocal { order: 4; }
+#message-voix-vente { order: 5; }
+#aide-quantite { order: 6; }
+#btn-plus { order: 7; }
+#btn-vendre { order: 8; }
+#message-vente { order: 9; }
     .alerte { background: #fdecea; border: 1px solid #e6a39b; color: #922b21; border-radius: 10px; padding: 10px 12px; margin: 12px 0; }
     .alerte strong { display: block; margin-bottom: 4px; }
     .alerte div { font-size: 15px; margin-top: 2px; }
