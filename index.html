@@ -2267,7 +2267,7 @@
         return;
       }
 
-      // Propriétaire
+      // Propriétaire, 
       qui.textContent = "Bienvenue !";      montrer(ecranAccueil);
       demarrerAbonnement();
       const requete = query(dossierBoutiques(), orderBy("creeLe"));
@@ -2277,7 +2277,41 @@
         () => { messageBoutique.textContent = "Impossible de charger tes boutiques."; }
       );
     });
+    // Calcul affiché : quantité vendue × prix, et valeur du stock
+    function majAideQuantite() {
+      const q = lireQuantites();
+      const p = produitsActuels.find((x) => x.id === champVenteProduit.value);
+      if (!q.valide || q.total < 1 || !p) {
+        aideQuantite.textContent = "";
+        return;
+      }
+      const detail = q.parties.length > 1 ? q.parties.join(" + ") + " = " + q.total : String(q.total);
+      aideQuantite.textContent = detail + " × " + Number(p.prix).toLocaleString("fr-FR") + " = " + formaterFcfa(p.prix * q.total);
+    }
+    champVenteQuantite.addEventListener("input", majAideQuantite);
+    champVenteProduit.addEventListener("change", majAideQuantite);
 
+    const aideValeur = document.createElement("p");
+    aideValeur.className = "astuce";
+    aideValeur.style.fontWeight = "bold";
+    aideValeur.style.color = "#1e8449";
+    document.getElementById("message-voix-stock").after(aideValeur);
+
+    function majValeurStock() {
+      const prix = Number(champPrix.value);
+      const qte = Number(champStock.value);
+      if (champPrix.value === "" || champStock.value === "" || !Number.isFinite(prix) || !Number.isFinite(qte) || prix < 0 || qte < 0) {
+        aideValeur.textContent = "";
+        return;
+      }
+      aideValeur.textContent = qte + " × " + prix.toLocaleString("fr-FR") + " = " + formaterFcfa(prix * qte);
+    }
+    champPrix.addEventListener("input", majValeurStock);
+    champStock.addEventListener("input", majValeurStock);
+    btnEnregistrerProduit.addEventListener("click", () => setTimeout(majValeurStock, 0));
+    btnAnnuler.addEventListener("click", () => setTimeout(majValeurStock, 0));
+    btnNouveauProduit.addEventListener("click", () => setTimeout(majValeurStock, 0));
+    listeProduits.addEventListener("click", () => setTimeout(majValeurStock, 0));
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js");
     }
