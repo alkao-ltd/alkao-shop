@@ -2314,6 +2314,8 @@ const finEssai = debut === null ? null : debut + joursEssai * MS_JOUR;
     btnNouveauProduit.addEventListener("click", () => setTimeout(majValeurStock, 0));
     listeProduits.addEventListener("click", () => setTimeout(majValeurStock, 0));
     if ("serviceWorker" in navigator) {
+      window.__alkao = { auth, db, getUtilisateur: () => utilisateurActuel };
+import("./patron.js").catch(() => {});
       navigator.serviceWorker.register("./sw.js");
     }
   </script>
