@@ -816,7 +816,8 @@
     function calculerAbonnement(data) {
       const debut = enMillis(data && data.debutEssai);
       const expire = enMillis(data && data.expireLe);
-      const finEssai = debut === null ? null : debut + JOURS_ESSAI * MS_JOUR;
+      const joursEssai = data && data.essaiJours != null ? Number(data.essaiJours) : JOURS_ESSAI;
+const finEssai = debut === null ? null : debut + joursEssai * MS_JOUR;
       const maintenant = Date.now();
       if (expire !== null && expire > maintenant) {
         return { actif: true, type: "payant", jours: Math.ceil((expire - maintenant) / MS_JOUR), date: new Date(expire) };
