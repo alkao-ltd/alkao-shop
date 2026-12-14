@@ -887,7 +887,7 @@ const finEssai = debut === null ? null : debut + joursEssai * MS_JOUR;
           if (!instantane.exists()) {
             if (!instantane.metadata.fromCache && !creationEssaiEnvoyee) {
               creationEssaiEnvoyee = true;
-              setDoc(ref, { debutEssai: serverTimestamp() }).catch(() => { creationEssaiEnvoyee = false; });
+              getDoc(doc(db, "config", "tarifs")).then((t) => { const n = t.exists() && Number(t.data().essaiJours) >= 1 ? Math.round(Number(t.data().essaiJours)) : 90; return setDoc(ref, { debutEssai: serverTimestamp(), essaiJours: n }); }).catch(() => { creationEssaiEnvoyee = false; });
             }
             abonnement = { actif: true, type: "essai", jours: JOURS_ESSAI, date: new Date(Date.now() + JOURS_ESSAI * MS_JOUR) };
           } else {
